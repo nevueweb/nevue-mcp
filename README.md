@@ -1,5 +1,7 @@
 # Nevue MCP server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-nevueweb-nevue-mcp-55c5cb98/badge.svg)](https://www.tensorblock.co/mcp/servers/github-nevueweb-nevue-mcp-55c5cb98)
+
 Ask Claude, ChatGPT, Codex or Cursor about the visitors of your website, in plain words.
 
 [Nevue](https://nevue.io) is web analytics that shows where your customers come from: which search, post, ad or AI assistant brings people, which of them bring sign-ups and sales, and what people read. It sets no cookies and stores no IP addresses.
