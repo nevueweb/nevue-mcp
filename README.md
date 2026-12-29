@@ -5,33 +5,38 @@ Ask Claude, ChatGPT, Codex or Cursor about the visitors of your website, in plai
 [Nevue](https://nevue.io) is web analytics that shows where your customers come from: which search, post, ad or AI assistant brings people, which of them bring sign-ups and sales, and what people read. It sets no cookies and stores no IP addresses.
 
 - **Address:** `https://api.nevue.io/api/v1/public/mcp` (streamable HTTP, nothing to install)
-- **Sign-in:** an API key in the header `Authorization: Bearer <your key>`
+- **Sign-in:** with a click (OAuth), or an API key in the header `Authorization: Bearer <your key>`
 - **It can only read.** No tool changes, sends or deletes anything.
 - **Plan:** part of Business, and of the 30-day free trial, which needs no card. [Prices](https://nevue.io/pricing)
 - **In the official MCP registry:** `io.nevue/analytics`
 
-## Get a key
-
-1. [Create an account](https://nevue.io/signup) and [add the script to your site](https://nevue.io/docs/install).
-2. Open **Account → API keys** and give the new key a name.
-3. Tick **Read statistics, also for an AI assistant**, and take the tick from **Send events from a server**.
-4. Choose one site or all of them, create the key and copy it. It is shown once.
-
 ## Connect
+
+You need a Nevue account with a site: [create one](https://nevue.io/signup) and [add the script](https://nevue.io/docs/install). Then give your assistant the address. A page of Nevue opens: log in, choose one site or all of them, and press **Allow**.
+
+### Codex
+
+```sh
+codex mcp add nevue --url https://api.nevue.io/api/v1/public/mcp
+```
 
 ### Claude Code
 
 ```sh
-claude mcp add --transport http nevue https://api.nevue.io/api/v1/public/mcp --header "Authorization: Bearer $NEVUE_KEY"
+claude mcp add --transport http nevue https://api.nevue.io/api/v1/public/mcp
 ```
+
+Then start `claude`, type `/mcp`, choose **nevue** and sign in.
 
 ### Claude, in the browser and on the desktop
 
-Open [claude.ai/customize/connectors](https://claude.ai/customize/connectors), add a custom connector, paste the address, and choose **API key** as the sign-in method, sent as **Authorization: Bearer**.
+Open [claude.ai/customize/connectors](https://claude.ai/customize/connectors), add a custom connector and paste the address. As the sign-in method choose **OAuth** with **Automatic registration (DCR)**.
 
-### Cursor
+## With a key
 
-`~/.cursor/mcp.json`:
+For programs that cannot send you to a page. In Nevue, open **Account → API keys** and give the new key a name. Tick **Read statistics, also for an AI assistant**, take the tick from **Send events from a server**, choose one site or all of them, and copy the key. It is shown once.
+
+Cursor, `~/.cursor/mcp.json`:
 
 ```json
 {
@@ -44,9 +49,7 @@ Open [claude.ai/customize/connectors](https://claude.ai/customize/connectors), a
 }
 ```
 
-### ChatGPT for the desktop, and Codex
-
-`~/.codex/config.toml`:
+ChatGPT for the desktop, `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.nevue]
@@ -54,7 +57,13 @@ url = "https://api.nevue.io/api/v1/public/mcp"
 http_headers = { Authorization = "Bearer <your key>" }
 ```
 
-We connected Claude Code ourselves. The other steps follow the help of each product. Every step, and what to do when it does not connect: [nevue.io/docs/mcp](https://nevue.io/docs/mcp)
+Claude Code:
+
+```sh
+claude mcp add --transport http nevue https://api.nevue.io/api/v1/public/mcp --header "Authorization: Bearer $NEVUE_KEY"
+```
+
+We connected Codex with the click and Claude Code with a key ourselves. The other steps follow the help of each product. Every step, and what to do when it does not connect: [nevue.io/docs/mcp](https://nevue.io/docs/mcp)
 
 ## Ask
 
@@ -68,7 +77,7 @@ We connected Claude Code ourselves. The other steps follow the help of each prod
 
 | Tool | What it returns |
 | --- | --- |
-| `list_sites` | The sites the key can read |
+| `list_sites` | The sites it may read |
 | `query_stats` | Any statistics query: metrics, dimensions, filters and a period |
 | `what_changed` | Why traffic went up or down: the sources, pages, places, campaigns and goals that moved by more than chance |
 | `get_current_visitors` | Visitors in the last five minutes |
@@ -81,8 +90,8 @@ There is also a [skill](skills/nevue-analytics/SKILL.md) that tells an assistant
 
 ## Keep it safe
 
-- Give the key no permission except reading, and one site if one is enough.
-- Keep it out of files that you share. In a project, write a variable such as `${NEVUE_KEY}`.
+- Choose one site if one is enough. You end a connection under **Account → API keys**, at once.
+- Give a key no permission except reading, and keep it out of files that you share. In a project, write a variable such as `${NEVUE_KEY}`.
 - Page addresses, referrers and event names are written by whoever visits your site. The server labels them as untrusted data. Use an assistant that respects this.
 - What the assistant reads goes to the company behind it, like every question of yours.
 
