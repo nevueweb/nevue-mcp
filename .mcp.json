@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "nevue": {
+      "type": "http",
+      "url": "https://api.nevue.io/api/v1/public/mcp",
+      "headers": {
+        "Authorization": "Bearer ${NEVUE_KEY}"
+      }
+    }
+  }
+}
