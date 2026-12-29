@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.nevue/analytics",
   "title": "Nevue web analytics",
-  "description": "Ask about your website: visitors, sources, goals, funnels and revenue. Read-only, with an API key.",
-  "version": "1.0.1",
+  "description": "Ask about your website: visitors, sources, goals, funnels and revenue. Read-only.",
+  "version": "1.0.2",
   "websiteUrl": "https://nevue.io/docs/mcp",
   "repository": {
     "url": "https://github.com/nevueweb/nevue-mcp",
@@ -25,14 +25,14 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Your Nevue API key with the permission to read statistics. Part of the Business plan and of the free trial.",
+          "description": "Only for programs that cannot sign in with a click (OAuth): your Nevue API key with the permission to read statistics. Part of the Business plan and of the free trial.",
           "value": "Bearer {nevue_api_key}",
-          "isRequired": true,
+          "isRequired": false,
           "isSecret": true,
           "variables": {
             "nevue_api_key": {
               "description": "Make it in Nevue under Account, API keys: tick Read statistics only.",
-              "isRequired": true,
+              "isRequired": false,
               "isSecret": true
             }
           }
