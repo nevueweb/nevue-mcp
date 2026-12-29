@@ -2,7 +2,7 @@
 
 Ask Claude, ChatGPT, Codex or Cursor about the visitors of your website, in plain words.
 
-[Nevue](https://nevue.io) is web analytics that shows where your customers come from: which search, post, ad or AI assistant brought them, what they read, and who signed up or bought. It sets no cookies and stores no IP addresses.
+[Nevue](https://nevue.io) is web analytics that shows where your customers come from: which search, post, ad or AI assistant brings people, which of them bring sign-ups and sales, and what people read. It sets no cookies and stores no IP addresses.
 
 - **Address:** `https://api.nevue.io/api/v1/public/mcp` (streamable HTTP, nothing to install)
 - **Sign-in:** an API key in the header `Authorization: Bearer <your key>`
