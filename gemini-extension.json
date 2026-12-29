@@ -1,0 +1,11 @@
+{
+  "name": "nevue",
+  "version": "1.0.0",
+  "description": "Ask about the visitors of your website: which search, post, ad or AI assistant brings people, and which of them bring sign-ups and sales. Reads only. Needs a Nevue account.",
+  "mcpServers": {
+    "nevue": {
+      "url": "https://api.nevue.io/api/v1/public/mcp",
+      "type": "http"
+    }
+  }
+}

@@ -28,6 +28,16 @@ claude mcp add --transport http nevue https://api.nevue.io/api/v1/public/mcp
 
 Then start `claude`, type `/mcp`, choose **nevue** and sign in.
 
+### Gemini CLI
+
+This repository is also an extension for it, with the skill below:
+
+```sh
+gemini extensions install https://github.com/nevueweb/nevue-mcp
+```
+
+Then start `gemini`, type `/mcp auth nevue` and sign in.
+
 ### Claude, in the browser and on the desktop
 
 Open [claude.ai/customize/connectors](https://claude.ai/customize/connectors), add a custom connector and paste the address. As the sign-in method choose **OAuth** with **Automatic registration (DCR)**.
@@ -63,7 +73,7 @@ Claude Code:
 claude mcp add --transport http nevue https://api.nevue.io/api/v1/public/mcp --header "Authorization: Bearer $NEVUE_KEY"
 ```
 
-We connected Codex with the click and Claude Code with a key ourselves. The other steps follow the help of each product. Every step, and what to do when it does not connect: [nevue.io/docs/mcp](https://nevue.io/docs/mcp)
+We connected Codex with the click and Claude Code with a key ourselves. For Gemini CLI we checked that the extension installs and finds our sign-in. The other steps follow the help of each product. Every step, and what to do when it does not connect: [nevue.io/docs/mcp](https://nevue.io/docs/mcp)
 
 ## Ask
 
